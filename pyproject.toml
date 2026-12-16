@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skycraft"
+version = "0.1.0"
+description = "Open-source real-time desktop agent for Windows and Linux: watches your screen, acts on mouse and keyboard, and you can interrupt it instantly."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "mss>=9.0",
+    "pyautogui>=0.9.54",
+    "pynput>=1.7",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+skycraft = "skycraft.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["skycraft*"]
