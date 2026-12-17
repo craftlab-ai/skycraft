@@ -14,9 +14,10 @@ app/                       macOS client (Swift app, headless client, FixtureApp)
 clients/
   protocol/                Rust: the wire contract (events, envelope, payloads) for clients and the Rust brain
   core/                    Rust: session, safety, privacy, fakes (Windows and Linux); re-exports protocol
-  brain/pycompat/          Rust brain: how Python's str and re read text (generated tables, pattern translator)
-  brain/gate/              Rust brain, phase 1: the safety gate's deny and key-combination rules
-  brain/lines/             Rust brain, phase 2a: the command line grammar, key names and draw lines
+  brain/pycompat/          Rust brain: Python-compatible text and regex behavior
+  brain/gate/              Rust brain: safety gate deny and key-combination rules
+  brain/lines/             Rust brain: command grammar, key names and draw lines
+  brain/runtime/           Rust brain: session context, safe text insertion, streamed model provider adapters
   windows/                 Rust: Windows backends and the freefall-windows binary
   linux/                   Rust: Linux backends and the freefall-linux binary
   scripts/fake_brain.py    the real brain with the scripted fake model, for client tests
@@ -66,7 +67,7 @@ cargo run --manifest-path clients/Cargo.toml -p freefall-windows -- --fake --tex
 - All client logic is tested with fakes on any OS. Each OS ships one binary.
 - A client that posts input benefits from memory safety.
 
-The brain stays Python and ships inside each installer.
+The production brain still runs in Python and ships inside each installer. The Rust runtime now includes untrusted session context, safe text insertion, and streaming text/image adapters for OpenAI-compatible APIs, Anthropic, and Gemini. It is not yet a replacement for the full planner, ordered risk gate, task orchestration, MCP server, voice pipeline, or the Swift macOS app.
 
 ## Rules every client keeps
 
