@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="desktop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.55" stop-color="#10131c"/>
+      <stop offset="1" stop-color="#17141d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ff9c73"/>
+      <stop offset="0.55" stop-color="#ff7246"/>
+      <stop offset="1" stop-color="#f0582b"/>
+    </linearGradient>
+    <linearGradient id="primary" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8f61"/>
+      <stop offset="1" stop-color="#f0582b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    <style>
+      .ui { font-family: 'Segoe UI', Arial, sans-serif; }
+      .ink { fill: #f3f4f7; }
+      .muted { fill: #a4a9b5; }
+      .dim { fill: #737987; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 10px; }
+      .body { font-size: 14px; }
+      .label { font-size: 13px; font-weight: 600; }
+      .stroke { stroke: #ffffff; stroke-opacity: .09; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#desktop)"/>
+  <circle cx="1280" cy="120" r="260" fill="#ff7246" opacity=".035"/>
+  <circle cx="140" cy="820" r="300" fill="#5e9bff" opacity=".035"/>
+  <text class="ui" x="48" y="42" fill="#858b98" font-size="11" letter-spacing="1.2">WINDOWS APP CONCEPT · FREEFALL</text>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="70" width="1256" height="760" rx="18" fill="#1d1f26" stroke="#ffffff" stroke-opacity=".14"/>
+    <path d="M110 70h1220a18 18 0 0 1 18 18v42H92V88a18 18 0 0 1 18-18z" fill="#22242c"/>
+    <path d="M92 130h1256" stroke="#ffffff" stroke-opacity=".07"/>
+  </g>
+
+  <!-- Windows title bar -->
+  <g class="ui">
+    <path d="M119 91c0-9 13-20 13-20s13 11 13 20a13 13 0 0 1-26 0z" fill="url(#accent)" stroke="#fff" stroke-opacity=".85"/>
+    <text x="158" y="96" class="ink" font-size="13" font-weight="600">Freefall</text>
+    <circle cx="1245" cy="94" r="4" fill="#38c98b"/>
+    <text x="1257" y="98" class="muted small">Brain ready</text>
+    <path d="M1287 94h12" stroke="#a4a9b5" stroke-width="1.3"/>
+    <rect x="1310" y="88" width="11" height="11" rx="1" fill="none" stroke="#a4a9b5"/>
+    <path d="M1334 89l10 10m0-10-10 10" stroke="#a4a9b5" stroke-width="1.2"/>
+  </g>
+
+  <!-- Sidebar -->
+  <rect x="93" y="131" width="232" height="698" fill="#191b21"/>
+  <path d="M325 131v698" stroke="#ffffff" stroke-opacity=".07"/>
+  <g class="ui">
+    <path d="M117 170c0-11 14-26 14-26s14 15 14 26a14 14 0 0 1-28 0z" fill="url(#accent)" stroke="#fff" stroke-opacity=".8"/>
+    <text x="157" y="175" class="ink" font-size="18" font-weight="650">Freefall</text>
+    <text x="118" y="202" class="dim tiny" letter-spacing="1.4">WORKSPACE</text>
+
+    <rect x="110" y="220" width="198" height="38" rx="9" fill="#ff7246" fill-opacity=".13" stroke="#ff7246" stroke-opacity=".28"/>
+    <rect x="123" y="232" width="14" height="14" rx="4" fill="url(#accent)"/>
+    <path d="M130 235v8m-4-4h8" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="148" y="244" fill="#ff9c73" font-size="13" font-weight="600">New task</text>
+
+    <rect x="110" y="270" width="198" height="36" rx="8" fill="#ffffff" fill-opacity=".055"/>
+    <path d="M124 281h14v13h-14zM127 278h14v13" fill="none" stroke="#c1c5ce" stroke-width="1.2"/>
+    <text x="148" y="293" class="ink body">Home</text>
+    <path d="M124 326h14m-14 5h14m-14 5h9" stroke="#838995" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="148" y="337" class="muted body">History</text>
+    <circle cx="129" cy="374" r="6" fill="none" stroke="#838995" stroke-width="1.3"/>
+    <path d="M129 364v3m0 14v3m-10-10h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2m-10 10-2 2" stroke="#838995" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="148" y="379" class="muted body">Settings</text>
+
+    <text x="118" y="428" class="dim tiny" letter-spacing="1.4">RECENT</text>
+    <circle cx="126" cy="453" r="4" fill="#38c98b"/>
+    <text x="140" y="457" class="muted small">Screen check</text>
+    <text x="140" y="474" class="dim tiny">Just now</text>
+    <circle cx="126" cy="501" r="4" fill="#38c98b"/>
+    <text x="140" y="505" class="muted small">Summarize a page</text>
+    <text x="140" y="522" class="dim tiny">Today, 10:42 AM</text>
+    <circle cx="126" cy="549" r="4" fill="#f2a600"/>
+    <text x="140" y="553" class="muted small">Find a setting</text>
+    <text x="140" y="570" class="dim tiny">Yesterday</text>
+
+    <path d="M110 757h198" stroke="#ffffff" stroke-opacity=".08"/>
+    <circle cx="131" cy="790" r="15" fill="#2a2d36" stroke="#ffffff" stroke-opacity=".12"/>
+    <text x="131" y="794" text-anchor="middle" fill="#ffb293" font-size="11" font-weight="700">M</text>
+    <text x="155" y="787" class="ink small" font-weight="600">Mistral</text>
+    <text x="155" y="804" class="dim tiny">Ministral 8B · API</text>
+    <circle cx="289" cy="790" r="4" fill="#38c98b"/>
+  </g>
+
+  <!-- Main workspace -->
+  <g class="ui">
+    <text x="365" y="177" class="dim small">HOME / NEW TASK</text>
+    <text x="365" y="220" class="ink" font-size="28" font-weight="650">What should we work on?</text>
+    <text x="365" y="247" class="muted body">Ask in plain language. Freefall plans first; you stay in control.</text>
+
+    <!-- Composer -->
+    <rect x="365" y="277" width="650" height="136" rx="14" fill="#15171c" stroke="#ff7246" stroke-opacity=".38"/>
+    <text x="386" y="310" class="muted body">Describe a task or ask a question…</text>
+    <path d="M386 331h608" stroke="#ffffff" stroke-opacity=".07"/>
+    <circle cx="399" cy="373" r="15" fill="#24262e" stroke="#ffffff" stroke-opacity=".1"/>
+    <path d="M397 366v11m-4-7a6 6 0 0 0 12 0m-6 8v4m-4 0h8" fill="none" stroke="#a4a9b5" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="424" y="377" class="dim small">Voice</text>
+    <rect x="883" y="354" width="110" height="38" rx="9" fill="url(#primary)"/>
+    <path d="M901 373h15m-6-6 6 6-6 6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="925" y="378" fill="#fff" font-size="13" font-weight="650">Plan task</text>
+
+    <!-- Mode selector -->
+    <text x="365" y="448" class="dim tiny" letter-spacing="1.2">HOW FREEFALL SHOULD WORK</text>
+    <rect x="365" y="463" width="430" height="44" rx="10" fill="#15171c" stroke="#ffffff" stroke-opacity=".06"/>
+    <rect x="370" y="468" width="105" height="34" rx="7" fill="#32353e" stroke="#ffffff" stroke-opacity=".1"/>
+    <text x="422" y="490" text-anchor="middle" class="ink small" font-weight="650">Dry-run</text>
+    <text x="529" y="490" text-anchor="middle" class="muted small">Background</text>
+    <text x="635" y="490" text-anchor="middle" class="muted small">Guide</text>
+    <rect x="756" y="475" width="7" height="7" rx="2" fill="#38c98b"/>
+    <text x="771" y="484" class="muted tiny">No clicks or typing in Dry-run</text>
+
+    <!-- Activity -->
+    <text x="365" y="551" class="ink" font-size="16" font-weight="650">Recent activity</text>
+    <text x="956" y="551" text-anchor="end" fill="#ff9c73" class="small">View history →</text>
+    <rect x="365" y="568" width="650" height="224" rx="14" fill="#191b21" stroke="#ffffff" stroke-opacity=".07"/>
+    <circle cx="395" cy="604" r="9" fill="#38c98b" fill-opacity=".14"/>
+    <path d="M391 604l3 3 6-7" fill="none" stroke="#38c98b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="416" y="601" class="ink label">Screen check</text>
+    <text x="416" y="620" class="muted small">Describe what is visible · Dry-run</text>
+    <text x="987" y="610" text-anchor="end" class="dim tiny">Just now</text>
+    <path d="M385 642h610" stroke="#ffffff" stroke-opacity=".07"/>
+    <text x="385" y="670" class="dim tiny" letter-spacing="1.1">PLAN</text>
+    <circle cx="400" cy="696" r="8" fill="#38c98b" fill-opacity=".13"/>
+    <path d="M397 696l2 2 4-5" fill="none" stroke="#38c98b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="421" y="700" class="ink small">Inspect the current screen</text>
+    <text x="987" y="700" text-anchor="end" class="dim tiny">Completed</text>
+    <circle cx="400" cy="729" r="8" fill="#38c98b" fill-opacity=".13"/>
+    <path d="M397 729l2 2 4-5" fill="none" stroke="#38c98b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="421" y="733" class="ink small">Return a short description</text>
+    <text x="987" y="733" text-anchor="end" class="dim tiny">Completed</text>
+    <text x="385" y="773" class="muted tiny">No input was sent to other apps.</text>
+  </g>
+
+  <!-- Right side rail -->
+  <g class="ui">
+    <rect x="1040" y="160" width="275" height="252" rx="14" fill="#191b21" stroke="#ffffff" stroke-opacity=".07"/>
+    <text x="1062" y="193" class="ink" font-size="14" font-weight="650">Session</text>
+    <rect x="1062" y="211" width="230" height="1" fill="#ffffff" opacity=".07"/>
+    <circle cx="1072" cy="240" r="4" fill="#38c98b"/>
+    <text x="1085" y="244" class="ink small">Brain connected</text>
+    <text x="1062" y="272" class="dim tiny">MODEL</text>
+    <text x="1062" y="293" class="ink small">Ministral 8B</text>
+    <text x="1062" y="322" class="dim tiny">SHARING</text>
+    <text x="1062" y="343" class="ink small">Only while a task is running</text>
+    <text x="1062" y="367" class="muted tiny">Task text and screenshots go to Mistral.</text>
+    <text x="1062" y="383" class="muted tiny">Dry-run never clicks or types.</text>
+    <rect x="1062" y="391" width="112" height="1" fill="#ff7246" opacity=".5"/>
+
+    <rect x="1040" y="430" width="275" height="168" rx="14" fill="#191b21" stroke="#ffffff" stroke-opacity=".07"/>
+    <text x="1062" y="463" class="ink" font-size="14" font-weight="650">Safety at a glance</text>
+    <path d="M1062 481h230" stroke="#ffffff" stroke-opacity=".07"/>
+    <circle cx="1070" cy="505" r="7" fill="#38c98b" fill-opacity=".15"/>
+    <path d="M1067 505l2 2 4-5" fill="none" stroke="#38c98b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1087" y="509" class="muted small">Dry-run is selected</text>
+    <circle cx="1070" cy="537" r="7" fill="#38c98b" fill-opacity=".15"/>
+    <path d="M1067 537l2 2 4-5" fill="none" stroke="#38c98b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1087" y="541" class="muted small">No app input will be posted</text>
+    <text x="1062" y="571" fill="#ff9c73" class="tiny">Change mode only when ready →</text>
+
+    <rect x="1040" y="616" width="275" height="145" rx="14" fill="#15171c" stroke="#ffffff" stroke-opacity=".07"/>
+    <circle cx="1074" cy="650" r="15" fill="#ff7246" fill-opacity=".13"/>
+    <path d="M1067 651h14m-7-7v14" stroke="#ff9c73" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="1098" y="648" class="ink small" font-weight="650">Need a hand?</text>
+    <text x="1098" y="666" class="muted tiny">Try asking about the screen</text>
+    <text x="1062" y="706" class="muted tiny">“What should I click to change</text>
+    <text x="1062" y="722" class="muted tiny">this setting?”</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M325 804h1023" stroke="#ffffff" stroke-opacity=".07"/>
+  <g class="ui">
+    <circle cx="355" cy="817" r="3" fill="#38c98b"/>
+    <text x="366" y="821" class="dim tiny">Connected to local brain</text>
+    <text x="1299" y="821" text-anchor="end" class="dim tiny">Freefall for Windows · concept mockup</text>
+  </g>
+</svg>

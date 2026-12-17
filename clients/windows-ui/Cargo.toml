@@ -1,0 +1,21 @@
+[package]
+name = "freefall-windows-ui"
+description = "Native Rust desktop interface for Freefall on Windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "freefall-windows-app"
+path = "src/main.rs"
+
+[dependencies]
+eframe.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = "=0.28.0"
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }

@@ -6,7 +6,7 @@
 # fixed with its checksum in Cargo.lock. Build with `--locked`.
 [workspace]
 resolver = "3"
-members = ["protocol", "core", "windows", "linux", "brain/pycompat", "brain/gate", "brain/lines", "brain/runtime", "brain/server"]
+members = ["protocol", "core", "windows", "windows-ui", "linux", "brain/pycompat", "brain/gate", "brain/lines", "brain/runtime", "brain/server"]
 
 [workspace.package]
 version = "0.2.0"
@@ -33,6 +33,7 @@ tungstenite = { version = "=0.30.0", default-features = false, features = ["hand
 # like Python's re, with a backtrack limit; an exceeded limit denies).
 regex = { version = "=1.13.2", default-features = false, features = ["std", "unicode", "perf"] }
 fancy-regex = { version = "=0.20.2", default-features = false, features = ["std", "unicode", "perf"] }
+eframe = { version = "=0.31.1", default-features = false, features = ["default_fonts", "glow"] }
 
 [profile.release]
 lto = true
