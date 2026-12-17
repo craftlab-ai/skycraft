@@ -48,7 +48,7 @@ pub fn disclosure(a: &Args) -> String {
         None => "your full screen (display 1)".into(),
     };
     format!(
-        "Freefall is sharing {what} with the brain at {} until this run ends. \
+        "Freefall is sharing {what} with the brain at {} until this run ends. The brain sends task text and captured images to its configured model provider; with Mistral, that data goes to Mistral's service. \
          Windows draws a yellow border around what is shared. Press Esc twice to stop everything. \
          Esc twice may not reach Freefall while a window running as administrator has focus; \
          click another window first, or close this terminal to stop.",
@@ -150,6 +150,8 @@ mod tests {
         let full = runner::parse_args(&["--fake".to_string()]).unwrap();
         assert!(disclosure(&full).contains("full screen"));
         assert!(disclosure(&full).contains("Esc twice"));
+        assert!(disclosure(&full).contains("captured images"));
+        assert!(disclosure(&full).contains("Mistral's service"));
         assert!(
             disclosure(&full).contains("running as administrator has focus"),
             "the hooks' known gap is said"

@@ -93,6 +93,7 @@ impl ProviderSpec {
             "openai"
                 | "anthropic"
                 | "gemini"
+                | "mistral"
                 | "openrouter"
                 | "deepseek"
                 | "vercel"
@@ -428,6 +429,7 @@ fn api_key_envs(vendor: &str) -> &'static [&'static str] {
         "openai" => &["OPENAI_API_KEY"],
         "anthropic" => &["ANTHROPIC_API_KEY", "CLAUDE_API_KEY"],
         "gemini" => &["GEMINI_API_KEY", "GOOGLE_API_KEY"],
+        "mistral" => &["MISTRAL_API_KEY"],
         "openrouter" => &["OPENROUTER_API_KEY"],
         "deepseek" => &["DEEPSEEK_API_KEY"],
         "vercel" => &["AI_GATEWAY_API_KEY"],
@@ -452,6 +454,11 @@ fn provider_defaults(vendor: &str) -> Result<(WireFormat, &'static str, Option<&
             WireFormat::Gemini,
             "https://generativelanguage.googleapis.com/v1beta",
             Some("GEMINI_API_KEY"),
+        ),
+        "mistral" => (
+            WireFormat::OpenAiCompatible,
+            "https://api.mistral.ai/v1",
+            Some("MISTRAL_API_KEY"),
         ),
         "openrouter" => (
             WireFormat::OpenAiCompatible,
@@ -658,9 +665,14 @@ mod tests {
     fn provider_specs_normalize_aliases_and_reject_unknown_vendors() {
         assert_eq!(ProviderSpec::parse("  claude:sonnet ").unwrap().vendor, "anthropic");
         assert_eq!(ProviderSpec::parse("google:gemini-test").unwrap().vendor, "gemini");
+        assert_eq!(
+            ProviderSpec::parse("mistral:ministral-8b-2512").unwrap().vendor,
+            "mistral"
+        );
         assert!(ProviderSpec::parse("unknown:model").is_err());
         assert!(ProviderSpec::parse("openai:").is_err());
         assert_eq!(api_key_envs("anthropic"), &["ANTHROPIC_API_KEY", "CLAUDE_API_KEY"]);
+        assert_eq!(api_key_envs("mistral"), &["MISTRAL_API_KEY"]);
         assert_eq!(api_key_envs("ollama"), &["OPENAI_COMPATIBLE_API_KEY"]);
     }
 
@@ -687,6 +699,15 @@ mod tests {
             openai[1]["content"][0]["image_url"]["url"],
             "data:image/jpeg;base64,aGVsbG8="
         );
+        let spec = ProviderSpec::parse("mistral:ministral-8b-2512").unwrap();
+        let provider = Provider::new(spec, ProviderSettings::default()).unwrap();
+        let (url, mistral) = provider.request_parts(&messages, &images, 200).unwrap();
+        assert_eq!(url, "https://api.mistral.ai/v1/chat/completions");
+        assert_eq!(
+            mistral["messages"][1]["content"][0]["image_url"]["url"],
+            "data:image/jpeg;base64,aGVsbG8="
+        );
+
         let spec = ProviderSpec::parse("anthropic:claude-test").unwrap();
         let provider = Provider::new(spec, ProviderSettings::default()).unwrap();
         let (_, anthropic) = provider.request_parts(&messages, &images, 200).unwrap();

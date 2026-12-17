@@ -21,6 +21,18 @@ programs, so the agent could see or type into the wrong one. Start a shell in
 a console window of its own (`conhost.exe powershell`) and name the shell.
 Esc twice stops everything.
 
+### Mistral provider
+
+The Rust brain reads `MISTRAL_API_KEY` from the process environment or
+`%USERPROFILE%\\.env`. If that key is present and `FREEFALL_PROVIDER` is not
+set, it defaults to `mistral:ministral-8b-2512` (vision-capable); otherwise it
+keeps the local Ollama default. You can override the model with
+`FREEFALL_PROVIDER=mistral:<model>` or `--provider mistral:<model>`.
+Task text and captured screenshots are sent to the configured model provider;
+with Mistral, that means they leave the PC for Mistral's service. The client
+shows this before sharing starts. API use may incur charges under your Mistral
+account.
+
 Command results and replies go to stdout. The exit status is 0 when the task
 is done, when you stopped it with Esc twice, or when there was no `--text`
 (a connection check); 1 when the brain stopped the task, `--seconds` ran out
