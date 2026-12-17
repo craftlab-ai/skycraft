@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+clients/target/
+**/target/
+*.msi

@@ -1,0 +1,14 @@
+[package]
+name = "freefall-brain-context"
+description = "Rust port of Freefall brain session context and safe text preparation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+freefall-pycompat.workspace = true
+freefall-lines.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
