@@ -1,20 +1,21 @@
-# Skycraft para Windows
+# Skycraft
 
-Versão desktop para Windows, escrita em Rust, baseada no cliente Windows do Freefall. O aplicativo principal aparece como **Skycraft** e o executável da interface é `skycraft.exe`. O Freefall original permanece no repositório/pasta separado.
+Skycraft is an independent Windows desktop assistant project, being implemented in Rust. It is being built from a written product specification rather than by carrying forward another application's source code.
 
-## Compilar no PowerShell 5.1
+**Status: early clean-room rewrite.** The current app is a UI foundation only: it does not capture the screen, call a model, control applications, or provide voice, routines, or MCP yet. The interface explicitly reports that requests are not executed until those components are implemented.
 
-Instale o toolchain Rust MSVC para Windows x64. Na pasta do repositório, rode:
+## Build on Windows
+
+Install the Rust MSVC toolchain and the `x86_64-pc-windows-msvc` target. In PowerShell 5.1, from this directory:
 
 ```powershell
 $env:CARGO_TARGET_DIR = "C:\ft"
-cargo build --manifest-path clients\Cargo.toml --target x86_64-pc-windows-msvc -p skycraft-windows-ui --bin skycraft -p freefall-windows --bin freefall-windows -p freefall-brain-server --bin freefall-brain
+cargo run --target x86_64-pc-windows-msvc
 ```
 
-Os executáveis ficam em `C:\ft\x86_64-pc-windows-msvc\debug\` (ou `release\` com `--release`). Para executar, mantenha `skycraft.exe`, `freefall-windows.exe` e `freefall-brain.exe` na mesma pasta. Os dois executáveis auxiliares ainda conservam os nomes internos do projeto-base; a interface e o executável principal são Skycraft.
+## Project rules
 
-A interface consulta `MISTRAL_API_KEY` em `%USERPROFILE%\.env`. Não coloque chaves no código, neste repositório ou em mensagens. Depois de alterar a chave, reinicie Skycraft.
-
-## Estado do port
-
-A Home, onboarding, histórico, configurações e integração inicial com a bandeja estão portados para Rust/Windows. Ainda faltam recursos e validação visual para alcançar paridade completa com o original, incluindo voz/atalho, Drive, rotinas, MCP e alguns detalhes das telas. O tamanho e o posicionamento do flyout precisam ser confirmados em execução no Windows; não considere esta versão 100% concluída ainda.
+- Keep the app, platform integration, and task engine in Rust.
+- Implement from `docs/product-spec.md`; do not copy implementation source from other projects.
+- Keep secrets outside the repository and never print them in logs.
+- Do not claim a feature is implemented until its tests and Windows behavior are verified.
