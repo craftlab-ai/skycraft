@@ -577,6 +577,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "freefall-brain-server"
+version = "0.2.0"
+dependencies = [
+ "base64",
+ "freefall-brain-context",
+ "freefall-client-core",
+ "freefall-gate",
+ "freefall-lines",
+ "freefall-protocol",
+ "serde",
+ "serde_json",
+ "tungstenite",
+]
+
+[[package]]
 name = "freefall-client-core"
 version = "0.2.0"
 dependencies = [

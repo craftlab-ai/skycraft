@@ -1,14 +1,11 @@
 //! The bundled brain (public #1213).
 //!
-//! The MSI puts the client in `bin\` (on PATH) and the brain's Python one
-//! folder up, in `brain\python\`. A client started by hand connected to a
-//! brain nobody had started and stopped at "connection refused". Now, when
-//! nothing listens at `--brain` and the bundled brain is there, the client
-//! starts it, waits until it listens, and stops it when the run ends, as the
-//! Linux AppImage's AppRun does. If the brain exits first, or never listens,
-//! the error carries the brain's own output.
+//! The Windows installer puts the client and Rust brain executables together
+//! in `bin\`. When nothing listens at `--brain`, the client starts the bundled
+//! brain, waits until it listens, and stops it when the run ends. If the brain
+//! exits first, or never listens, the error carries the brain's own output.
 //!
-//! OS-neutral: the tests stand a shell script in for the brain's Python.
+//! OS-neutral: the tests stand a shell script in for the brain executable.
 
 use std::io::{BufRead, BufReader, Read};
 use std::net::{SocketAddr, TcpStream};
@@ -24,28 +21,18 @@ pub const START_WAIT: Duration = Duration::from_secs(60);
 /// The most brain output lines kept for an error (the last ones).
 const KEEP_LINES: usize = 200;
 
-/// The bundled brain's Python for the client at `exe`:
-/// `<install>\bin\freefall-windows.exe` -> `<install>\brain\python\python.exe`.
-/// None outside an install (a cargo build, a copied binary).
-pub fn bundled_python(exe: &Path) -> Option<PathBuf> {
-    let python = exe.parent()?.parent()?.join("brain").join("python").join("python.exe");
-    python.is_file().then_some(python)
+/// The bundled Rust brain next to the Windows client binary:
+/// `<install>\bin\freefall-windows.exe` -> `<install>\bin\freefall-brain.exe`.
+/// None outside an install when the brain binary was not built alongside it.
+pub fn bundled_brain(exe: &Path) -> Option<PathBuf> {
+    let brain = exe.parent()?.join("freefall-brain.exe");
+    brain.is_file().then_some(brain)
 }
 
-/// The brain command `freefall-brain.cmd` runs, on `addr`.
-pub fn command(python: &Path, addr: SocketAddr) -> Command {
-    let mut cmd = Command::new(python);
-    // -I: isolated, so user site-packages, PYTHONPATH and PYTHONUSERBASE
-    // cannot load code into the brain (as freefall-brain.cmd).
-    cmd.args(["-I", "-B", "-m", "freefall.cli", "serve", "--host"])
-        .arg(addr.ip().to_string())
-        .arg("--port")
-        .arg(addr.port().to_string())
-        // The brain exits when its stdin closes: when this client exits,
-        // even if it crashes, so no brain outlives the run.
-        .env("FREEFALL_EXIT_WITH_APP", "1")
-        // A brain given an owner token serves only the app holding it.
-        .env_remove("FREEFALL_OWNER_TOKEN");
+/// Launch the Rust brain on the same loopback port the client will use.
+pub fn command(brain: &Path, addr: SocketAddr) -> Command {
+    let mut cmd = Command::new(brain);
+    cmd.arg("--bind").arg(addr.to_string());
     cmd
 }
 
@@ -190,18 +177,17 @@ pub fn ensure(url: &str, exe: &Path, wait: Duration) -> Result<Option<StartedBra
     if listening(addr) {
         return Ok(None);
     }
-    let Some(python) = bundled_python(exe) else {
+    let Some(brain) = bundled_brain(exe) else {
         return Ok(None);
     };
     eprintln!("No brain is running at {addr}: starting the bundled brain. It stops when this run ends.");
-    StartedBrain::start(command(&python, addr), addr, wait).map(Some)
+    StartedBrain::start(command(&brain, addr), addr, wait).map(Some)
 }
 
 /// The hint added to "cannot reach the brain" when this client did not
 /// start one (no bundled brain next to it, or a brain that stopped).
-pub const START_HINT: &str = "Start the brain first: run freefall-brain.cmd in another terminal and leave it open, \
-     or start Freefall from the Start menu. If you pass --brain with another port, give the brain the same port \
-     (freefall-brain.cmd --port N).";
+pub const START_HINT: &str = "Start freefall-brain.exe first and leave it open, or start Freefall from the Start menu. \
+     If you pass --brain with another port, start freefall-brain.exe --bind 127.0.0.1:PORT.";
 
 #[cfg(test)]
 mod tests {
@@ -213,41 +199,26 @@ mod tests {
     }
 
     #[test]
-    fn the_bundled_python_is_one_folder_above_bin() {
+    fn the_bundled_brain_is_next_to_the_client_executable() {
         let root = std::env::temp_dir().join(format!("freefall-brain-layout-{}", std::process::id()));
-        let python = root.join("brain").join("python");
-        std::fs::create_dir_all(&python).unwrap();
-        std::fs::create_dir_all(root.join("bin")).unwrap();
-        let exe = root.join("bin").join("freefall-windows.exe");
-        assert_eq!(bundled_python(&exe), None, "no python.exe yet");
-        std::fs::write(python.join("python.exe"), b"").unwrap();
-        assert_eq!(bundled_python(&exe), Some(python.join("python.exe")));
-        assert_eq!(bundled_python(Path::new("freefall-windows.exe")), None);
+        let bin = root.join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let exe = bin.join("freefall-windows.exe");
+        assert_eq!(bundled_brain(&exe), None, "no freefall-brain.exe yet");
+        let brain = bin.join("freefall-brain.exe");
+        std::fs::write(&brain, b"").unwrap();
+        assert_eq!(bundled_brain(&exe), Some(brain));
+        assert_eq!(bundled_brain(Path::new("freefall-windows.exe")), None);
         std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
-    fn the_command_is_freefall_brain_cmd_on_the_clients_port() {
+    fn the_command_binds_the_brain_to_the_clients_address() {
         let addr: SocketAddr = "127.0.0.1:8799".parse().unwrap();
-        let cmd = command(Path::new("python.exe"), addr);
+        let cmd = command(Path::new("freefall-brain.exe"), addr);
         let args: Vec<_> = cmd.get_args().map(|a| a.to_string_lossy().into_owned()).collect();
-        assert_eq!(
-            args,
-            [
-                "-I",
-                "-B",
-                "-m",
-                "freefall.cli",
-                "serve",
-                "--host",
-                "127.0.0.1",
-                "--port",
-                "8799"
-            ]
-        );
-        let envs: Vec<_> = cmd.get_envs().collect();
-        assert!(envs.contains(&("FREEFALL_EXIT_WITH_APP".as_ref(), Some("1".as_ref()))));
-        assert!(envs.contains(&("FREEFALL_OWNER_TOKEN".as_ref(), None)));
+        assert_eq!(args, ["--bind", "127.0.0.1:8799"]);
+        assert_eq!(cmd.get_program(), "freefall-brain.exe");
     }
 
     #[test]
@@ -267,11 +238,11 @@ mod tests {
 
     #[test]
     fn a_missing_brain_program_says_so() {
-        let err = StartedBrain::start(Command::new("freefall-no-such-python"), free_addr(), START_WAIT)
+        let err = StartedBrain::start(Command::new("freefall-no-such-brain"), free_addr(), START_WAIT)
             .err()
             .unwrap();
         assert!(
-            err.starts_with("cannot start the bundled brain (freefall-no-such-python):"),
+            err.starts_with("cannot start the bundled brain (freefall-no-such-brain):"),
             "{err}"
         );
     }

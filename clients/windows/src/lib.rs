@@ -163,8 +163,8 @@ mod tests {
         let refused = "cannot reach the brain: connection refused (os error 10061)".to_string();
         let explained = explain(refused.clone());
         assert!(explained.starts_with(&refused));
-        assert!(explained.contains("freefall-brain.cmd"), "{explained}");
-        assert!(explained.contains("--port"), "{explained}");
+        assert!(explained.contains("freefall-brain.exe"), "{explained}");
+        assert!(explained.contains("--bind"), "{explained}");
         let other = "handshake failed: bad response".to_string();
         assert_eq!(explain(other.clone()), other);
     }
